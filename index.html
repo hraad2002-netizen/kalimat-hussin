@@ -199,6 +199,7 @@ details.card .tbl-wrap{margin:12px 0 0}
 .tl.bronze i{background:linear-gradient(135deg,#e8b48a,#9a5a2e)}
 .tl.silver i{background:linear-gradient(135deg,#eef2f5,#9aa7b1)}
 .tl.gold i{background:linear-gradient(135deg,#f8e08a,#c08a1f)}
+.tl.red i{background:linear-gradient(135deg,#ff6b78,#8e0a1b);box-shadow:0 0 6px #ffc24a}
 .tl.diamond i{background:linear-gradient(135deg,#c4b5fd,#4c1d95);box-shadow:0 0 6px #a78bfa}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;justify-items:center}
 .fcw{width:min(100%,272px);filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
@@ -269,7 +270,37 @@ details.card .tbl-wrap{margin:12px 0 0}
 .race .rn{flex:1;display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
 .race .av{width:22px;height:22px}
 .awn .av{width:42px;height:42px}
-@media (prefers-reduced-motion:reduce){.fcard::after,.aw::after,.spk{animation:none}}
+
+/* ===== luxury cards ===== */
+.fcw.bronze{--m1:#ffe2c4;--m2:#cf8a50;--m3:#7a421a;--b1:#8c4a1f;--b2:#5e2f12;--b3:#2f1507;--glow:255,150,80;--cx:#ffe9d4}
+.fcw.silver{--m1:#ffffff;--m2:#b9c5cf;--m3:#68757f;--b1:#6f7e8b;--b2:#3f4a55;--b3:#1d242b;--glow:200,225,255;--cx:#f5f9fc}
+.fcw.gold{--m1:#fff6c0;--m2:#e8b52e;--m3:#946108;--b1:#a8730a;--b2:#6e4607;--b3:#382203;--glow:255,200,60;--cx:#fff3cf}
+.fcw.diamond{--m1:#f3eaff;--m2:#b79bff;--m3:#5b2fc0;--b1:#6a35d8;--b2:#3f16a0;--b3:#1a0640;--glow:160,110,255;--cx:#f6f0ff}
+.fcw.red{--m1:#ffd0d0;--m2:#ff3b3b;--m3:#8e0a1b;--b1:#c8132a;--b2:#8e0a1b;--b3:#4a0410;--glow:255,50,50;--cx:#fff0ee}
+.fcw.lux{filter:drop-shadow(0 0 14px rgba(var(--glow),.55)) drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+.fcw.lux .fcard{--ci:var(--cx);--cl:rgba(255,255,255,.28);--up:#86efac;--dn:#ffd1d1;background:linear-gradient(160deg,var(--m1),var(--m2) 45%,var(--m3))}
+.fcw.lux .fcard::before{background:var(--bg2)}
+.fcw.lux .ovr{background:linear-gradient(180deg,var(--m1),var(--m2) 70%,var(--m3));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 5px rgba(0,0,0,.75))}
+.fcw.lux .tname{background:linear-gradient(180deg,var(--m1),var(--m2));color:#2a1604}
+.fcw.lux .fin{padding-top:13%;z-index:2}
+.frame{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.gstars{position:absolute;top:3%;left:0;right:0;text-align:center;color:var(--m1);font-size:.95rem;letter-spacing:6px;text-shadow:0 0 8px rgba(var(--glow),.95);z-index:4;direction:ltr}
+.fcw.v3 .fcard{--bg2:radial-gradient(90% 45% at 50% 0%,rgba(var(--glow),.5),transparent 65%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),linear-gradient(170deg,#1c1013,#0a0607 72%)}
+.fcw.v3{filter:drop-shadow(0 0 16px rgba(var(--glow),.75)) drop-shadow(0 12px 22px rgba(0,0,0,.7))}
+.wm{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:12rem;line-height:1;color:rgba(var(--glow),.08);z-index:0;pointer-events:none}
+.fcw.v2 .fcard{--bg2:radial-gradient(90% 45% at 70% 18%,rgba(var(--glow),.35),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 3px,transparent 3px 9px),linear-gradient(165deg,var(--b1),var(--b2) 55%,var(--b3))}
+.rays{position:absolute;left:46%;top:2%;width:150%;aspect-ratio:1;transform:translateX(-50%);background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 6deg,transparent 6deg 16deg);-webkit-mask:radial-gradient(circle at 50% 22%,#000 0,transparent 45%);mask:radial-gradient(circle at 50% 22%,#000 0,transparent 45%);z-index:1;pointer-events:none;border-radius:50%}
+.rib{display:flex;justify-content:center;margin:3px 0 6px}
+.rib span{display:block;padding:1px 16px;font-size:.66rem;font-weight:800;color:#2a1604;background:linear-gradient(180deg,var(--m1),var(--m2) 55%,var(--m3));clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);white-space:nowrap}
+.fcw.v2 .fline{display:none}.fcw.v2 .fn{margin-top:2px;font-size:1.1rem}
+.fcw.v2 .fin{padding-top:12%}.fcw.v2 .ftro{margin-top:4px}
+.fcw.v2 .fgrid .stt b{font-size:1.02rem}.fcw.v2 .fcol{gap:1px}
+.fcw.lux .fcard::after{z-index:5;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),rgba(var(--glow),.42),rgba(255,255,255,.16),transparent);mix-blend-mode:screen;animation:fshine 4.5s ease-in-out infinite}
+.fcw.lux .gstars{animation:gtw 2.8s ease-in-out infinite}
+.fcw.lux .wm{animation:wmg 5s ease-in-out infinite}
+@keyframes gtw{0%,100%{opacity:1;text-shadow:0 0 8px rgba(var(--glow),.95)}50%{opacity:.7;text-shadow:0 0 14px rgba(var(--glow),1),0 0 3px #fff}}
+@keyframes wmg{0%,100%{opacity:.8}50%{opacity:1.6}}
+@media (prefers-reduced-motion:reduce){.fcard::after,.aw::after,.spk,.gstars,.wm{animation:none!important}}
 /* news */
 .composer .cmp-row{display:flex;gap:12px;align-items:flex-start}
 .composer textarea{flex:1;min-width:0;width:auto;border:0;background:transparent;padding:8px 0;min-height:64px;resize:none}
@@ -801,12 +832,12 @@ function allMatches(){return leagueMatches(0,Infinity,true).slice().sort(functio
 function chrono(){return allMatches()}
 function playerAgg(ms){
   var st={};
-  function g(n){return st[n]||(st[n]={p:0,gf:0,ga:0,w:0,cur:0,best:0})}
+  function g(n){return st[n]||(st[n]={p:0,gf:0,ga:0,w:0,d:0,l:0,cur:0,best:0})}
   ms.forEach(function(m){
     var A=g(m.a),B=g(m.b);A.p++;B.p++;A.gf+=m.sa;A.ga+=m.sb;B.gf+=m.sb;B.ga+=m.sa;
-    if(m.sa>m.sb){A.w++;A.cur++;if(A.cur>A.best)A.best=A.cur;B.cur=0}
-    else if(m.sb>m.sa){B.w++;B.cur++;if(B.cur>B.best)B.best=B.cur;A.cur=0}
-    else{A.cur=0;B.cur=0}
+    if(m.sa>m.sb){A.w++;B.l++;A.cur++;if(A.cur>A.best)A.best=A.cur;B.cur=0}
+    else if(m.sb>m.sa){B.w++;A.l++;B.cur++;if(B.cur>B.best)B.best=B.cur;A.cur=0}
+    else{A.d++;B.d++;A.cur=0;B.cur=0}
   });
   return st;
 }
@@ -826,12 +857,17 @@ function computeTitles(){
   pick(function(s){return s.p},function(s){return s.p>=3},'المحارب');
   pick(function(s){return s.cur},function(s){return s.cur>=3},'ناري');
   pick(function(s,n){return trophiesOf(n)},function(s,n){return trophiesOf(n)>=1},'الأسطورة');
+  pick(function(s){return s.d},function(s){return s.d>=2},'ملك التعادل');
+  pick(function(s){return s.l},function(s){return s.l>=3},'الفريسة');
+  pick(function(s){return s.ga/s.p},function(s){return s.p>=3&&s.ga/s.p>=2},'مصيبة الدفاع');
+  pick(function(s){return s.gf/s.p},function(s){return s.p>=3&&s.gf/s.p>=3},'مجنون الأهداف');
   return T;
 }
 function titlesOf(n){return (S.titles&&S.titles[n])||[]}
 function titleTag(n){var t=titlesOf(n);return t.length?'<span class="ttl">'+esc(t[0])+'</span>':''}
 function titleTags(n){return titlesOf(n).map(function(t){return '<span class="ttl">'+esc(t)+'</span>'}).join('')}
-var TITLE_D={'الهداف':'أكثر لاعب سجّل أهداف','الجدار':'أقل أهداف تدخل مرماه بالمباراة (3 مباريات فأكثر)','المحارب':'أكثر لاعب لعب مباريات','ناري':'3 انتصارات متتالية أو أكثر حالياً','الأسطورة':'أكثر ألقاب (كأس + دوري)'};
+var TITLE_D={'الهداف':'أكثر لاعب سجّل أهداف','الجدار':'أقل أهداف تدخل مرماه بالمباراة (3 مباريات فأكثر)','المحارب':'أكثر لاعب لعب مباريات','ناري':'3 انتصارات متتالية أو أكثر حالياً','الأسطورة':'أكثر ألقاب (كأس + دوري)','ملك التعادل':'أكثر لاعب يتعادل','الفريسة':'أكثر لاعب يخسر (3 خسارات فأكثر)','مصيبة الدفاع':'يدخل مرماه أكثر من غيره (معدل 2 فأكثر)','مجنون الأهداف':'معدل أهدافه 3 بالمباراة فأكثر'};
+function ordMap(arr){var m={};arr.slice().sort(function(a,b){return (a.at||0)-(b.at||0)}).forEach(function(c,i){m[c.id]=i+1});return m}
 function dateAr(at){try{return new Date(at).toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric',timeZone:TZ})}catch(e){return ''}}
 RENDER.hall=function(){
   var el=$('#hallBody'),ms=chrono(),h='';
@@ -869,12 +905,12 @@ RENDER.hall=function(){
   var cab=S.members.map(function(n){return {n:n,t:trophiesOf(n)}}).filter(function(x){return x.t>0}).sort(function(a,b){return b.t-a.t});
   h+='<div class="card"><h3>خزانة البطولات</h3><p class="hint" style="margin:0 0 6px">كل بطولة نجمة. وإذا صارت أكثر من 5 تتحول إلى كأس الأبطال.</p>'+(cab.length?'<ul class="hl">'+cab.map(function(x){return '<li class="cabrow"><span>'+nameTag(x.n)+'</span>'+trophyBadge(x.n)+'</li>'}).join('')+'</ul>':'<p class="empty" style="margin:0">لسا ما اكو بطولات.</p>')+'</div>';
   /* honours */
-  var champs=S.champs.slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
-  h+='<div class="card"><h3>أبطال دوري أبطال الخميس</h3><ul class="hl">'+(champs.length?champs.map(function(c){return '<li><span>كأس رقم '+esc(c.n||'')+' <span class="muted">'+esc(cityOf(c))+'</span></span><b>'+esc(c.name)+'</b></li>'}).join(''):'<li class="muted">ما اكو أبطال بعد.</li>')+'</ul></div>';
+  var champs=S.champs.slice().sort(function(a,b){return (b.at||0)-(a.at||0)}),cOrd=ordMap(S.champs),sOrd=ordMap(S.supers);
+  h+='<div class="card"><h3>أبطال دوري أبطال الخميس</h3><ul class="hl">'+(champs.length?champs.map(function(c){return '<li><span>كأس رقم '+cOrd[c.id]+' <span class="muted">'+esc(cityOf(c))+'</span></span><b>'+esc(c.name)+'</b></li>'}).join(''):'<li class="muted">ما اكو أبطال بعد.</li>')+'</ul></div>';
   var seas=S.seasons.slice().sort(function(a,b){return (b.n||0)-(a.n||0)}).filter(function(x){return x.table&&x.table[0]&&x.table[0].p>0});
   h+='<div class="card"><h3>أبطال الدوري</h3><ul class="hl">'+(seas.length?seas.map(function(x){return '<li><span>الموسم '+esc(x.n)+'</span><b>'+esc(x.table[0].n)+' ('+x.table[0].pts+' نقطة)</b></li>'}).join(''):'<li class="muted">ما انتهى موسم بعد.</li>')+'</ul></div>';
   var sps=S.supers.slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
-  h+='<div class="card"><h3>أبطال كأس السوبر</h3><ul class="hl">'+(sps.length?sps.map(function(c){return '<li><span>سوبر رقم '+esc(c.n||'')+' <span class="muted">'+esc(cityOf({n:c.n,city:c.city,kind:'s'}))+'</span></span><b>'+esc(c.name)+'</b></li>'}).join(''):'<li class="muted">ما اكو أبطال بعد.</li>')+'</ul></div>';
+  h+='<div class="card"><h3>أبطال كأس السوبر</h3><ul class="hl">'+(sps.length?sps.map(function(c){return '<li><span>سوبر رقم '+sOrd[c.id]+' <span class="muted">'+esc(cityOf({n:c.n,city:c.city,kind:'s'}))+'</span></span><b>'+esc(c.name)+'</b></li>'}).join(''):'<li class="muted">ما اكو أبطال بعد.</li>')+'</ul></div>';
   var aws=S.awards.slice().sort(function(a,b){return (b.n||0)-(a.n||0)});
   h+='<div class="card"><h3>جوائز المواسم</h3><ul class="hl">'+(aws.length?aws.map(function(a){return '<li class="awrow"><span>الموسم '+esc(a.n)+'</span><b>'+(a.ballon?'الكرة الذهبية: '+esc(a.ballon.name):'')+(a.striker?'<br>المهاجم: '+esc(a.striker.name):'')+(a.defender?'<br>الدفاع: '+esc(a.defender.name):'')+'</b></li>'}).join(''):'<li class="muted">تنعلن بنهاية كل موسم.</li>')+'</ul></div>';
   el.innerHTML=h;
@@ -944,7 +980,7 @@ function saveDay(f){
   var i=+f.dataset.i,a=f.dataset.a,b=f.dataset.b,did=f.dataset.draw;
   var sa=parseInt($('#da_'+i).value,10),sb=parseInt($('#db_'+i).value,10);
   if(!(sa>=0&&sa<=99&&sb>=0&&sb<=99)){toast('اكتب نتيجة صحيحة للاعبين');return}
-  run(function(){return db.doc('dayRes/'+did+'_'+i).set({kind:'day',draw:did,i:i,a:a,b:b,sa:sa,sb:sb,by:uid||null,at:Date.now()}).then(function(){toast(activeSeason()?'انحفظت النتيجة':'انحفظت، بس ما تنحسب لأن ما اكو موسم شغال')})});
+  run(function(){return db.doc('dayRes/'+did+'_'+i).set({kind:'day',draw:did,i:i,a:a,b:b,sa:sa,sb:sb,by:uid||null,at:Date.now()}).then(function(){return sa>sb?punishPost(b,a,sb,sa):sb>sa?punishPost(a,b,sa,sb):0}).then(function(){toast(activeSeason()?'انحفظت النتيجة':'انحفظت، بس ما تنحسب لأن ما اكو موسم شغال')})});
 }
 
 /* ---------- gate ---------- */
@@ -1160,6 +1196,12 @@ function newPost(){
   run(function(){return db.collection('posts').add({uid:uid,text:t.slice(0,280),at:Date.now()}).then(function(){$('#postIn').value='';updCount()})});
 }
 function postSys(text){return db.collection('posts').add({sys:true,text:text,at:Date.now()})}
+var PUNISH=['يغيّر صورته بالتطبيق لصورة مضحكة 24 ساعة','يكتب منشور "أنا ضعيف بالفيفا" ويثبته','يشتري للفايز شاي أو قهوة','يغني مقطع بالجروب ويرسله صوت','ينشر أسوأ صورة عنده بالواتساب','يلعب المباراة الجاية بدون ما يختار فريقه (الفايز يختار له)','يقول "الفايز أحسن مني" 3 مرات بالجروب','يلبس قميص الفايز بصورة ويرسلها'];
+function punishPost(loser,winner,sl,sw){
+  if(!(sw-sl>=3))return Promise.resolve();
+  var p=PUNISH[Math.floor(Math.random()*PUNISH.length)];
+  return postSys('عاجل: '+winner+' يكتسح '+loser+' '+sw+'-'+sl+'! عقوبة '+loser+': '+p+'.').catch(function(){});
+}
 function toggleLike(id){
   if(!registered())return;
   var liked=S.likes.some(function(l){return l.post===id&&l.uid===uid}),ref=db.doc('likes/'+id+'_'+uid);
@@ -1340,9 +1382,9 @@ RENDER.cup=function(){
       S.members.map(function(n){var on=cupSel[n]!==false;return '<button type="button" class="pick'+(on?' on':'')+'" data-act="cupsel" data-name="'+esc(n)+'" aria-pressed="'+on+'">'+nameTag(n)+'</button>'}).join('')+
       '</div><button type="button" class="btn" data-act="cupstart">'+(m?'ابدأ كأس جديدة':'ابدأ الكأس')+'</button></div>';
   }
-  var ch=S.champs.slice().sort(function(a,b){return (b.n||0)-(a.n||0)});
+  var cOrd=ordMap(S.champs),ch=S.champs.slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
   h+='<h2>لوحة الأبطال</h2>'+(ch.length?'<ul class="matches">'+ch.map(function(c){
-    return '<li class="match"><span class="n num">'+esc(c.n||'')+'</span><span class="p">'+nameTag(c.name)+'</span><span class="vs">'+esc(cityOf(c))+'</span></li>';
+    return '<li class="match"><span class="n num">'+cOrd[c.id]+'</span><span class="p">'+nameTag(c.name)+'</span><span class="vs">'+esc(cityOf(c))+'</span></li>';
   }).join('')+'</ul>':'<p class="empty">لسا ما اكو بطل. أول كأس تنتهي يطلع بطلها هنا.</p>');
   el.innerHTML=h;restore(cap);
 };
@@ -1355,7 +1397,7 @@ function startCup(){
   for(var i=0;i<byes;i++)pairs.push([p.pop(),null]);
   while(p.length)pairs.push([p.pop(),p.pop()]);
   var seeds=[];shuffle(pairs).forEach(function(x){seeds.push(x[0],x[1])});
-  var n=((S.cup&&S.cup.n)||0)+1;
+  var n=S.champs.length+1;
   run(async function(){
     await db.doc('cup/current').set({id:Date.now().toString(36),n:n,seeds:seeds,at:Date.now()});
     await postSys('بدأت دوري أبطال الخميس رقم '+n+' بمشاركة '+names.length+' لاعبين.');
@@ -1400,8 +1442,8 @@ function pickCity(list){
   return free[Math.floor(Math.random()*free.length)];
 }
 /* ---------- rating, trophies ---------- */
-var TIERS=[{k:'diamond',n:'دايموند',min:101},{k:'gold',n:'ذهبي',min:80},{k:'silver',n:'فضي',min:65},{k:'bronze',n:'برونزي',min:0}];
-function tierOf(o){for(var i=0;i<TIERS.length;i++)if(o>=TIERS[i].min)return TIERS[i];return TIERS[3]}
+var TIERS=[{k:'red',n:'أحمر',min:110,stars:5,rib:'أسطورة الاتحاد',wm:'♛'},{k:'diamond',n:'دايموند',min:101,stars:4,rib:'نخبة الاتحاد',wm:'♛'},{k:'gold',n:'ذهبي',min:80,stars:3,rib:'بطل الاتحاد',wm:'♛'},{k:'silver',n:'فضي',min:65,stars:2,rib:'نجم الاتحاد',wm:'★'},{k:'bronze',n:'برونزي',min:0,stars:1,rib:'عضو الاتحاد',wm:'★'}];
+function tierOf(o){for(var i=0;i<TIERS.length;i++)if(o>=TIERS[i].min)return TIERS[i];return TIERS[TIERS.length-1]}
 function trophyCounts(n){
   return {
     cup:S.champs.filter(function(c){return c.name===n}).length,
@@ -1498,9 +1540,9 @@ RENDER.supercup=function(){
     h+='<div class="card admin-note"><h3>كأس السوبر للموسم '+esc(ls.n)+'</h3>'+(top.length>=2?'<ul class="hl">'+top.map(function(n,i){return '<li><span class="muted num">'+(i+1)+'</span><b>'+nameTag(n)+'</b></li>'}).join('')+'</ul>':'<p class="empty">ما اكو لاعبين كفاية بالموسم.</p>')+
       (mg&&top.length>=2?'<button type="button" class="btn" data-act="supstart">ابدأ كأس السوبر</button>':'<p class="hint">ننتظر القائد أو المساعد يبدأها.</p>')+'</div>';
   }
-  var sp=S.supers.slice().sort(function(a,b){return (b.n||0)-(a.n||0)});
+  var sOrd=ordMap(S.supers),sp=S.supers.slice().sort(function(a,b){return (b.at||0)-(a.at||0)});
   h+='<h2>أبطال السوبر</h2>'+(sp.length?'<ul class="matches">'+sp.map(function(c){
-    return '<li class="match"><span class="n num">'+esc(c.n||'')+'</span><span class="p">'+nameTag(c.name)+'</span><span class="vs">'+esc(cityOf({n:c.n,city:c.city,kind:'s'}))+'</span></li>';
+    return '<li class="match"><span class="n num">'+sOrd[c.id]+'</span><span class="p">'+nameTag(c.name)+'</span><span class="vs">'+esc(cityOf({n:c.n,city:c.city,kind:'s'}))+'</span></li>';
   }).join('')+'</ul>':'<p class="empty">لسا ما اكو بطل للسوبر.</p>');
   el.innerHTML=h;restore(cap);
 };
@@ -1510,7 +1552,7 @@ function startSuper(){
   var t=(ls.table||[]).filter(function(r){return r.p>0}).slice(0,4).map(function(r){return r.n});
   if(t.length<2){toast('ما اكو لاعبين كفاية بالموسم');return}
   while(t.length<4)t.push(null);
-  var n=((S.superCur&&S.superCur.n)||0)+1;
+  var n=S.supers.length+1;
   run(async function(){
     await db.doc('super/current').set({id:Date.now().toString(36),n:n,sid:ls.id,season:ls.n,seeds:t,at:Date.now()});
     await postSys('بدأت كأس السوبر رقم '+n+' (الموسم '+ls.n+'): '+t[0]+' ضد '+(t[3]||'—')+'، و'+t[1]+' ضد '+(t[2]||'—')+'.');
@@ -1559,12 +1601,18 @@ function seasonRace(sea){
     defenders:st.slice().sort(function(x,y){return x.d-y.d||x.ga-y.ga||y.p-x.p||by(x.n,y.n)})
   };
 }
-function ballonWinner(sea){
-  var c=bCounts(sea.id),names=Object.keys(c);if(!names.length)return null;
+function ballonRace(sea){
+  var race=seasonRace(sea),cups={};
+  S.champs.forEach(function(c){if(c.at>=sea.start&&c.at<=sea.end)cups[c.name]=(cups[c.name]||0)+1});
+  S.supers.forEach(function(c){if(c.season===sea.n)cups[c.name]=(cups[c.name]||0)+1});
   var rank={};(sea.table||[]).forEach(function(r,i){rank[r.n]=i});
-  names.sort(function(a,b){return c[b]-c[a]||(rank[a]==null?99:rank[a])-(rank[b]==null?99:rank[b])});
-  var tot=names.reduce(function(a,n){return a+c[n]},0);
-  return {name:names[0],v:c[names[0]],t:tot};
+  return race.rows.filter(function(r){return r.p>=race.minP}).map(function(r){
+    var k=cups[r.n]||0;return {n:r.n,pts:r.pts,cups:k,score:r.pts+10*k,rank:rank[r.n]==null?99:rank[r.n]};
+  }).sort(function(x,y){return y.score-x.score||x.rank-y.rank});
+}
+function ballonWinner(sea){
+  var r=ballonRace(sea)[0];if(!r)return null;
+  return {name:r.n,pts:r.pts,cups:r.cups,score:r.score};
 }
 function f1(x){return (Math.round(x*100)/100).toString()}
 function awTpl(kind,icon,title,name,line){
@@ -1573,7 +1621,7 @@ function awTpl(kind,icon,title,name,line){
 }
 function awardsBlock(a){
   var h='';
-  h+=a.ballon?awTpl('ballon','ucl-ball','الكرة الذهبية',a.ballon.name,a.ballon.v+' صوت من '+a.ballon.t):awTpl('ballon','ucl-ball','الكرة الذهبية','','ما صوّت أحد');
+  h+=a.ballon?awTpl('ballon','ucl-ball','الكرة الذهبية',a.ballon.name,a.ballon.v!=null?a.ballon.v+' صوت من '+a.ballon.t:a.ballon.pts+' نقطة بالدوري · '+a.ballon.cups+' كأس'):awTpl('ballon','ucl-ball','الكرة الذهبية','','ما اكو مباريات كفاية');
   h+=a.striker?awTpl('striker','ucl-bolt','أفضل مهاجم',a.striker.name,a.striker.gf+' هدف بـ '+a.striker.p+' مباراة · '+f1(a.striker.gf/a.striker.p)+' للمباراة'):awTpl('striker','ucl-bolt','أفضل مهاجم','','ما اكو مباريات كفاية');
   h+=a.defender?awTpl('defender','ucl-shield','أفضل دفاع',a.defender.name,'دخل مرماه '+a.defender.ga+' هدف بـ '+a.defender.p+' مباراة · '+f1(a.defender.ga/a.defender.p)+' للمباراة'):awTpl('defender','ucl-shield','أفضل دفاع','','ما اكو مباريات كفاية');
   return h;
@@ -1584,7 +1632,7 @@ function raceList(arr,fmt){
 RENDER.awards=function(){
   var el=$('#awBody'),sea=lastSeason(),h='';
   if(!sea){
-    el.innerHTML='<div class="card"><p class="empty" style="margin:0">الجوائز تنفتح لما ينتهي أول موسم: الكرة الذهبية بتصويت اللاعبين، وأفضل مهاجم وأفضل دفاع تلقائياً.</p></div>';
+    el.innerHTML='<div class="card"><p class="empty" style="margin:0">الجوائز تنفتح لما ينتهي أول موسم: الكرة الذهبية وأفضل مهاجم وأفضل دفاع، كلها تلقائياً.</p></div>';
     return;
   }
   var aw=awardOf(sea.id),race=seasonRace(sea);
@@ -1592,22 +1640,12 @@ RENDER.awards=function(){
   if(aw){
     h+=awardsBlock(aw);
   }else{
-    var mine=myB(sea.id),why=whyNot('pvVote'),counts=bCounts(sea.id),me=myPlayer();
-    var cand=race.rows.map(function(r){return r.n});
-    h+='<div class="aw ballon open"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-ball"/></svg><div class="awt"><p class="awk">الكرة الذهبية</p><p class="aws" style="margin-top:2px">صوّت للاعب اللي يستاهل. تكدر تغيّر صوتك لين تنعلن الجوائز. ما تصوت لنفسك.</p></div></div>';
-    h+='<div class="card"><div class="picks">'+cand.map(function(n){
-      var self=me&&me.name===n,sel=mine&&mine.pick===n;
-      return '<button type="button" class="pick'+(sel?' on':'')+'" data-act="bv" data-name="'+esc(n)+'" aria-pressed="'+!!sel+'"'+((why||self)?' disabled':'')+'>'+nameTag(n)+'</button>';
-    }).join('')+'</div>'+(why?'<p class="hint">'+why+'</p>':'');
-    if(mine){
-      var names=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]}),tot=names.reduce(function(a,n){return a+counts[n]},0);
-      h+=names.map(function(n){return barRow(esc(n),counts[n],tot,counts[n]===counts[names[0]])}).join('');
-    }else h+='<p class="hint" style="margin:8px 0 0">اختر حتى تشوف النتائج.</p>';
-    h+='</div>';
+    var br=ballonRace(sea);
+    h+='<div class="aw ballon open"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-ball"/></svg><div class="awt"><p class="awk">الكرة الذهبية (تلقائي)</p><p class="aws" style="margin:2px 0 6px">نقاط الدوري + 10 نقاط عن كل كأس (دوري أبطال الخميس والسوبر) بالموسم.</p>'+(br.length?raceList(br,function(x){return x.score+' ('+x.pts+' + '+x.cups+' كأس)'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
     var st=race.strikers[0],df=race.defenders[0];
     h+='<div class="aw striker"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-bolt"/></svg><div class="awt"><p class="awk">أفضل مهاجم (تلقائي)</p><p class="aws" style="margin:2px 0 6px">الأكثر أهداف بالنسبة لمبارياته (من '+race.minP+' مباريات فأكثر)</p>'+(st?raceList(race.strikers,function(x){return f1(x.a)+' هدف/مباراة'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
     h+='<div class="aw defender"><svg class="awi" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-shield"/></svg><div class="awt"><p class="awk">أفضل دفاع (تلقائي)</p><p class="aws" style="margin:2px 0 6px">الأقل أهداف تدخل مرماه بالنسبة لمبارياته</p>'+(df?raceList(race.defenders,function(x){return f1(x.d)+' هدف/مباراة'}):'<p class="aws">ما اكو مباريات كفاية</p>')+'</div></div>';
-    if(can('elManage'))h+='<div class="card admin-note"><p class="hint">اعتماد الجوائز يقفل التصويت وينشر الفائزين بالأخبار.</p><button type="button" class="btn" data-act="awclose">اعتماد الجوائز وإعلان الفائزين</button></div>';
+    if(can('elManage'))h+='<div class="card admin-note"><p class="hint">اعتماد الجوائز ينشر الفائزين بالأخبار ويثبتهم بقاعة الشهرة.</p><button type="button" class="btn" data-act="awclose">اعتماد الجوائز وإعلان الفائزين</button></div>';
   }
   var old=S.awards.filter(function(a){return a.sid!==sea.id}).sort(function(a,b){return (b.n||0)-(a.n||0)});
   if(old.length)h+='<h2>جوائز المواسم السابقة</h2>'+old.map(function(a){return '<details class="card"><summary>جوائز الموسم '+esc(a.n)+'</summary><div style="margin-top:12px">'+awardsBlock(a)+'</div></details>'}).join('');
@@ -1625,7 +1663,7 @@ function closeAwards(){
   run(async function(){
     await db.doc('awards/'+sea.id).set(rec);
     var parts=[];
-    if(b)parts.push('الكرة الذهبية: '+b.name+' ('+b.v+' صوت)');
+    if(b)parts.push('الكرة الذهبية: '+b.name+' ('+b.pts+' نقطة و'+b.cups+' كأس)');
     if(st)parts.push('أفضل مهاجم: '+st.n+' ('+st.gf+' هدف بـ '+st.p+' مباراة)');
     if(df)parts.push('أفضل دفاع: '+df.n+' (دخل مرماه '+df.ga+' هدف بـ '+df.p+' مباراة)');
     await postSys('جوائز الموسم '+sea.n+'. '+parts.join('. ')+'. مبروك للفائزين!');
@@ -1803,19 +1841,25 @@ function delCase(id){
 }
 
 /* ---------- cards ---------- */
+function cardFrame(uid){
+  var pts=[[50,0],[86,4],[100,8.5],[100,71],[94,81],[50,100],[6,81],[0,71],[0,8.5],[14,4]];
+  function poly(i){var k=1-i;return pts.map(function(p){return (50+(p[0]-50)*k).toFixed(2)+','+(50+(p[1]-50)*k).toFixed(2)}).join(' ')}
+  return '<svg class="frame" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fg'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--m1)"/><stop offset=".5" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m1)"/></linearGradient></defs><polygon points="'+poly(.045)+'" fill="none" stroke="url(#fg'+uid+')" stroke-width="1.6" vector-effect="non-scaling-stroke"/><polygon points="'+poly(.085)+'" fill="none" stroke="url(#fg'+uid+')" stroke-width=".8" vector-effect="non-scaling-stroke" opacity=".8"/></svg>';
+}
 RENDER.cards=function(){
   var el=$('#cardsBody');
   if(!S.members.length){el.innerHTML='<div class="card"><p class="empty" style="margin:0">لما يسجل اللاعبين أسماءهم تطلع بطاقاتهم هنا.</p></div>';return}
   var g=stats();
   var list=S.members.map(function(n){return {n:n,s:g(n),r:ratingOf(n)}}).sort(function(a,b){return b.r.o-a.r.o||a.n.localeCompare(b.n,'ar')});
-  var leg='<div class="tleg">'+TIERS.slice().reverse().map(function(t){return '<span class="tl '+t.k+'"><i></i>'+t.n+' '+(t.k==='diamond'?'فوق 100':t.k==='bronze'?'تحت 65':t.min+' وأكثر')+'</span>'}).join('')+'</div>';
+  var leg='<div class="tleg">'+TIERS.slice().reverse().map(function(t){return '<span class="tl '+t.k+'"><i></i>'+t.n+' '+(t.k==='red'?'من 110':t.k==='diamond'?'101 - 109':t.k==='bronze'?'تحت 65':t.min+' وأكثر')+'</span>'}).join('')+'</div>';
   function st(v,l){return '<div class="stt"><b class="num">'+v+'</b><span>'+l+'</span></div>'}
-  el.innerHTML=leg+'<div class="cards">'+list.map(function(c){
+  el.innerHTML=leg+'<div class="cards">'+list.map(function(c,ci){
     var s=c.s,r=c.r,ab=awardCounts(c.n);
     var tr=r.d==null?'':'<span class="trend '+(r.d>0?'up':r.d<0?'dn':'eq')+'">'+(r.d>0?'▲ +'+r.d:r.d<0?'▼ '+r.d:'● 0')+'</span>';
-    return '<div class="fcw '+r.tier.k+'"><article class="fcard">'+(r.tier.k==='diamond'?'<i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i>':'')+
+    var T=r.tier,v=3,stars=new Array(T.stars+1).join('★');
+    return '<div class="fcw lux v'+v+' '+T.k+'"><article class="fcard">'+(v===2?'<div class="rays"></div>':'<div class="wm">'+T.wm+'</div>')+cardFrame(ci)+'<div class="gstars">'+stars+'</div>'+
       '<div class="fin"><div class="ftopr"><div class="fl"><span class="ovr num">'+r.o+'</span><span class="tname">'+r.tier.n+'</span>'+titleTag(c.n)+tr+'</div><div class="fpic">'+avatar(c.n,'lg')+'</div></div>'+
-      '<h3 class="fn">'+esc(c.n)+'</h3><div class="fline"></div>'+
+      '<h3 class="fn">'+esc(c.n)+'</h3>'+(v===2?'<div class="rib"><span>★ '+T.rib+' ★</span></div>':'')+'<div class="fline"></div>'+
       '<div class="fgrid"><div class="fcol">'+st(s.p,'مباريات')+st(s.w,'فوز')+st(s.l,'خسارة')+'</div><div class="fcol">'+st(s.gf,'أهداف')+st(trophiesOf(c.n),'بطولات')+st(ab.ball,'كرة ذهبية')+'</div></div>'+
       '<div class="ftro">'+trophyBadge(c.n)+'</div></div></article></div>';
   }).join('')+'</div>';
@@ -1880,7 +1924,7 @@ RENDER.me=function(){
 function saveName(){
   var me=myPlayer();if(!me)return;
   var name=$('#nameEdit').value.replace(/\s+/g,' ').trim();if(!name)return;
-  if(S.members.some(function(n){return n===name&&n!==me.name})){toast('هالاسم أخذه شخص ثاني');return}
+  if(S.players.some(function(p){return p.name===name&&p.id!==uid})){toast('هالاسم أخذه شخص ثاني');return}
   run(function(){return db.doc('players/'+uid).update({name:name}).then(function(){editingName=false;toast('انحفظ الاسم');renderAll()})});
 }
 function resizePhoto(file,size){
@@ -1911,7 +1955,7 @@ function register(){
   if(!uid)return;
   var name=$('#regName').value.replace(/\s+/g,' ').trim();
   if(!name){toast('اكتب اسمك');return}
-  if(S.members.indexOf(name)>=0){toast('هالاسم أخذه شخص ثاني');return}
+  if(S.players.some(function(p){return p.name===name&&p.id!==uid})){toast('هالاسم أخذه شخص ثاني');return}
   run(function(){return db.doc('players/'+uid).set({name:name,login:name,photo:regPhoto||null,at:Date.now()}).then(function(){toast('أهلاً '+name)})});
 }
 
