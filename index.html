@@ -239,13 +239,13 @@ details.card .tbl-wrap{margin:12px 0 0}
 .fcard .ttl{background:rgba(0,0,0,.2);color:inherit;border-color:transparent;font-size:.66rem;padding:1px 7px;margin:0}
 .tb{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.4);color:#fff;font-size:.7rem;font-weight:600;max-width:100%}
 .tb .cups{display:inline-flex;gap:1px}
-.tcup{width:19px;height:19px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.tcup{height:22px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
 .tb.multi{padding:3px 12px 3px 8px;gap:8px;border-radius:14px}
 .tb.multi span{display:flex;flex-direction:column;line-height:1.25;text-align:start}
 .tb.multi span b{color:#ffd75e;font-size:.82rem}
 .patch{width:34px;height:40px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 .tb.none{opacity:.7}
-.tb.lg{font-size:.85rem;padding:6px 14px}.tb.lg .tcup{width:26px;height:26px}.tb.lg .patch{width:48px;height:56px}
+.tb.lg{font-size:.85rem;padding:6px 14px}.tb.lg .tcup{height:30px;width:auto}.tb.lg .patch{width:48px;height:56px}
 .cab{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;font-size:.8rem}
 .cab span{background:var(--accent-soft);border-radius:999px;padding:3px 10px;color:var(--accent2)}
 .cabrow{flex-wrap:wrap;gap:8px}
@@ -556,6 +556,7 @@ img{max-width:100%}
       <section id="p-hall" class="panel" hidden>
         <h2>قاعة المشاهير</h2>
         <div id="hallBody"></div>
+        <p class="hint" style="text-align:center;opacity:.55;margin-top:18px">رقم النسخة: 7-12-ب</p>
       </section>
 
       <section id="p-admin" class="panel" hidden>
@@ -1491,13 +1492,13 @@ function ratingOf(n){
   o=Math.max(35,Math.min(120,Math.round(o)));
   return {o:o,d:last,tier:tierOf(o)};
 }
-function cupSvg(){return '<svg class="tcup" viewBox="0 0 64 64" aria-hidden="true"><use href="#ucl-cup"/></svg>'}
+function cupSvg(){return cupImg('tcup')}
 function trophyBadge(n,lg){
   var t=trophiesOf(n),cls='tb'+(lg?' lg':'');
   if(!t)return '<div class="'+cls+' none">'+cupSvg()+'<span>لسا بدون بطولات</span></div>';
   if(t>5){
     var fs=t>=100?11:t>=10?14:17;
-    return '<div class="'+cls+' multi" title="'+t+' بطولات"><svg class="patch" viewBox="0 0 72 84" aria-hidden="true"><use href="#ucl-patch"/><svg x="8" y="6" width="56" height="56" viewBox="0 0 64 64"><use href="#ucl-cup"/></svg><text x="36" y="31" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#3a2300" font-family="sans-serif">'+t+'</text></svg><span><b>'+t+' بطولات</b>كأس الأبطال</span></div>';
+    return '<div class="'+cls+' multi" title="'+t+' بطولات"><svg class="patch" viewBox="0 0 72 84" aria-hidden="true"><use href="#ucl-patch"/><image x="18" y="8" width="36" height="52" preserveAspectRatio="xMidYMid meet" href="'+CUP_IMG+'"/><text x="36" y="31" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#3a2300" font-family="sans-serif">'+t+'</text></svg><span><b>'+t+' بطولات</b>كأس الأبطال</span></div>';
   }
   var c='';for(var i=0;i<t;i++)c+=cupSvg();
   return '<div class="'+cls+'"><span class="cups" aria-hidden="true">'+c+'</span><span>'+t+(t===1?' بطولة':' بطولات')+'</span></div>';
